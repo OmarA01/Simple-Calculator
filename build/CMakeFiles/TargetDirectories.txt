@@ -1,0 +1,3 @@
+/home/omar/CLionProjects/crypto-app/build/CMakeFiles/crypto_app.dir
+/home/omar/CLionProjects/crypto-app/build/CMakeFiles/edit_cache.dir
+/home/omar/CLionProjects/crypto-app/build/CMakeFiles/rebuild_cache.dir

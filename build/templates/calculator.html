@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Advanced Calculator</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<div class="container">
+    <div class="calculator-card">
+        <h1>🧮 Advanced Calculator</h1>
+        <form action="/calc" method="get" class="calculator-form">
+            <div class="input-group">
+                <label for="x">First Number:</label>
+                <input type="number" step="any" name="x" id="x" required>
+            </div>
+
+            <div class="input-group">
+                <label for="op">Operation:</label>
+                <select name="op" id="op" required>
+                    <option value="">Select Operation</option>
+                    <option value="+">➕ Addition (+)</option>
+                    <option value="-">➖ Subtraction (-)</option>
+                    <option value="*">✖️ Multiplication (×)</option>
+                    <option value="/">➗ Division (÷)</option>
+                    <option value="^">🔢 Power (^)</option>
+                    <option value="sqrt">√ Square Root</option>
+                    <option value="log">📊 Logarithm (base 10)</option>
+                    <option value="ln">📈 Natural Logarithm</option>
+                    <option value="sin">📐 Sine</option>
+                    <option value="cos">📐 Cosine</option>
+                    <option value="tan">📐 Tangent</option>
+                </select>
+            </div>
+
+            <div class="input-group" id="y-group">
+                <label for="y">Second Number:</label>
+                <input type="number" step="any" name="y" id="y">
+            </div>
+
+            <button type="submit" class="calculate-btn">🚀 Calculate</button>
+        </form>
+
+        <div class="history-section">
+            <h3>Recent Calculations</h3>
+            <div id="calculation-history" class="history-list">
+                <!-- History will be populated here -->
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Show/hide second number input based on operation
+    document.getElementById('op').addEventListener('change', function() {
+        const yGroup = document.getElementById('y-group');
+        const yInput = document.getElementById('y');
+        const singleOperations = ['sqrt', 'log', 'ln', 'sin', 'cos', 'tan'];
+
+        if (singleOperations.includes(this.value)) {
+            yGroup.style.display = 'none';
+            yInput.required = false;
+        } else {
+            yGroup.style.display = 'block';
+            yInput.required = true;
+        }
+    });
+</script>
+</body>
+</html>

@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculation Result</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="container">
+    <div class="result-card">
+        {{RESULT_CONTENT}}
+        <div class="navigation">
+            <a href="/" class="back-btn">🔙 Back to Calculator</a>
+            <button onclick="copyResult()" class="copy-btn">📋 Copy Result</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    function copyResult() {
+        const result = document.querySelector('.result-value');
+        if (result) {
+            navigator.clipboard.writeText(result.textContent);
+            alert('Result copied to clipboard!');
+        }
+    }
+</script>
+</body>
+</html>
